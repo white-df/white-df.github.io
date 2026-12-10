@@ -61,7 +61,7 @@ body > section > .container + .container { margin-top: 36px; }
 .home-index p { max-width: 60ch; margin: 12px 0 0; font-size: 17px; color: var(--soft); text-wrap: balance; }
 
 .bio-page { width: min(100% - 2 * var(--gutter), 650px); margin: 58px auto 64px; }
-.bio-head { display: grid; grid-template-columns: 118px minmax(0,1fr); align-items: center; gap: 28px; }
+.bio-head { display: grid; grid-template-columns: min(36%, 224px) minmax(0,1fr); align-items: center; gap: 28px; }
 .bio-head img { display: block; width: 100%; height: auto; }
 .bio-head h2 { font-size: 38px; font-weight: 350; line-height: 1.15; }
 .bio-head p { margin: 8px 0 0; line-height: 1.55; font-size: 15px; }
@@ -180,7 +180,7 @@ body > section > .container + .container { margin-top: 36px; }
   .section-title { margin-bottom: 20px; }
   .section-title h2 { font-size: 28px; }
   .bio-page { margin-block: 32px; }
-  .bio-head { grid-template-columns: 82px minmax(0,1fr); gap: 15px; }
+  .bio-head { gap: 16px; }
   .bio-head h2 { font-size: 28px; }
   .bio-head p, .bio-head a { font-size: 13px; }
   .bio-head a { margin-top: 5px; overflow-wrap: anywhere; }
@@ -205,6 +205,10 @@ body > section > .container + .container { margin-top: 36px; }
   .artwork-title { font-size: 18px; }
   .artwork-year > h3 { font-size: 22px; }
   .archive-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 359px) {
+  .bio-head { grid-template-columns: minmax(0,1fr); }
+  .bio-head img { width: min(160px, 100%); }
 }
 @media print {
   #header, .credits, .cv-index, .cv-download, .artwork-filters { display: none; }
