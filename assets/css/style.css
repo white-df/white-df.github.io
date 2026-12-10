@@ -826,6 +826,61 @@ section .container {
   background: linear-gradient(135deg, #d9d9d9, #eeeeee);
 }
 
+.artwork-item + .artwork-item {
+  margin-top: 24px;
+}
+
+.artwork-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.artwork-source {
+  align-self: flex-start;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #12633f;
+  text-decoration: underline;
+}
+
+.artwork-archive {
+  border-top: 1px solid #e9e9e9;
+  padding: 14px 22px;
+}
+
+.artwork-archive summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.archive-grid figure {
+  margin: 0;
+}
+
+.archive-grid img,
+.archive-grid video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #181818;
+}
+
+.archive-grid figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
 .artwork-content {
   height: 100%;
   padding: 28px;
