@@ -140,6 +140,7 @@
   const artFilters = select('#artworks .artwork-filters');
   if (artFilters) {
     const works = select('#artworks .artwork-item', true);
+    const years = select('#artworks .artwork-year', true);
     const status = select('#artwork-status');
     const matchesRole = (work, role) => role === 'all' || work.dataset.role === role;
     const updateWorks = () => {
@@ -153,6 +154,9 @@
           visible++;
         }
       });
+      years.forEach(year => {
+        year.hidden = !year.querySelector('.artwork-item:not([hidden])');
+      });
       status.textContent = visible + (visible === 1 ? ' work shown' : ' works shown');
     };
     artFilters.querySelectorAll('label').forEach(label => {
@@ -160,6 +164,11 @@
       label.querySelector('small').textContent = works.filter(work => matchesRole(work, role)).length;
     });
     artFilters.addEventListener('change', updateWorks);
+    select('#artworks').addEventListener('toggle', event => {
+      if (event.target instanceof HTMLDetailsElement && !event.target.open) {
+        event.target.querySelectorAll('video').forEach(video => video.pause());
+      }
+    }, true);
     updateWorks();
     artFilters.hidden = false;
   }
