@@ -40,6 +40,7 @@ img { max-width: 100%; }
 #navbar .nav-link[aria-current="page"] { font-weight: 500; }
 body > section { display: none; }
 body > section.section-show { display: block; }
+body:has(> :is(#about, #services, #artworks, #contact).section-show) { --page: 1024px; }
 body > section > :is(.container, .bio-page, .reading-page), .credits {
   width: min(calc(100% - 2 * var(--gutter)), var(--page)); max-width: none; padding: 0; margin-inline: auto;
 }
@@ -93,19 +94,22 @@ body > section > .container + .container { margin-top: 36px; }
 .detail-list dt, .contact-book dt { font-weight: 450; }
 .detail-list > div { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 3px 10px; padding: 3px 0; }
 .detail-list dd { margin: 0; overflow-wrap: anywhere; }
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .bio-page {
-    --bio-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    --bio-gap: 4%;
+    --bio-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    --bio-gap: 24px;
     display: grid; grid-template-columns: var(--bio-columns);
-    align-items: center; gap: 36px var(--bio-gap);
+    align-items: stretch; gap: 32px var(--bio-gap);
   }
-  .bio-head { grid-template-columns: min(40%, 224px) minmax(0, 1fr); column-gap: 20px; }
+  .bio-head { grid-template-columns: min(40%, 224px) minmax(0, 1fr); column-gap: 36px; }
+  .bio-head img, .bio-identity { align-self: start; }
+  .bio-head .detail-list { align-self: end; }
   .detail-list > div { grid-template-columns: 6.3em minmax(0, 1fr); column-gap: 8px; }
   .detail-list > div:last-child { grid-template-columns: 1fr; }
-  .bio-copy, .bio-copy p:last-child { margin: 0; }
+  .bio-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .bio-copy, .bio-copy p { margin: 0; }
   .bio-notes { grid-column: 1 / -1; grid-template-columns: var(--bio-columns); column-gap: var(--bio-gap); }
-  .interest-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .interest-list { display: grid; grid-template-columns: max-content minmax(0, max-content); column-gap: 16px; }
   .skill-list { grid-template-columns: repeat(6, 44px); }
 }
 .cv-index ul { margin: 0; padding: 0; list-style: none; }
