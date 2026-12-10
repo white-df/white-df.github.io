@@ -137,6 +137,33 @@
     }
   });
 
+  const artFilters = select('#artworks .artwork-filters');
+  if (artFilters) {
+    const works = select('#artworks .artwork-item', true);
+    const status = select('#artwork-status');
+    const matchesRole = (work, role) => role === 'all' || work.dataset.role === role;
+    const updateWorks = () => {
+      const role = artFilters.querySelector('input:checked').value;
+      let visible = 0;
+      works.forEach(work => {
+        work.hidden = !matchesRole(work, role);
+        if (work.hidden) {
+          work.querySelectorAll('video').forEach(video => video.pause());
+        } else {
+          visible++;
+        }
+      });
+      status.textContent = visible + (visible === 1 ? ' work shown' : ' works shown');
+    };
+    artFilters.querySelectorAll('label').forEach(label => {
+      const role = label.querySelector('input').value;
+      label.querySelector('small').textContent = works.filter(work => matchesRole(work, role)).length;
+    });
+    artFilters.addEventListener('change', updateWorks);
+    updateWorks();
+    artFilters.hidden = false;
+  }
+
   /**
    * Skills animation
    */
