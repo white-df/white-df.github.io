@@ -69,16 +69,20 @@ body > section > .container + .container { margin-top: 36px; }
 .bio-head a { display: inline-block; margin-top: 10px; font-size: 14px; }
 .bio-copy { margin: 34px 0; font-size: 17px; line-height: 1.72; }
 .bio-copy p { margin: 0 0 12px; }
-.bio-notes { margin: 0; border-top: 1px solid var(--line); padding-top: 8px; }
-.bio-notes > div { display: grid; grid-template-columns: 134px minmax(0,1fr); gap: 14px; align-items: baseline; margin: 16px 0; }
-.bio-notes dt { font-size: 14px; font-weight: 500; }
-.bio-notes dd { margin: 0; font-size: 14px; line-height: 1.65; }
-.bio-notes ul { display: flex; flex-wrap: wrap; gap: 0 5px; list-style: none; margin: 0; padding: 0; }
-.bio-notes li:not(:last-child)::after { content: ","; }
-.bio-notes small { color: var(--soft); font-size: 12px; white-space: nowrap; }
-.bio-notes a { overflow-wrap: anywhere; }
-.contact-sheet h3 { margin: 0 0 14px; font-size: 14px; font-weight: 550; }
-.cv-index ul, .contact-directory ul { margin: 0; padding: 0; list-style: none; }
+.bio-notes {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 30px 48px;
+  padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 390;
+}
+.bio-notes h3 { margin: 0 0 12px; font-size: 19px; font-weight: 500; line-height: 1.35; }
+.interest-list, .skill-list, .detail-list { margin: 0; padding: 0; list-style: none; }
+.interest-list li, .skill-list > div { padding: 5px 0; line-height: 1.5; }
+.skill-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+.skill-list dt, .detail-list dt, .contact-book dt { font-weight: 450; }
+.skill-list dd { margin: 0; color: var(--soft); font-variant-numeric: tabular-nums; }
+.bio-details { grid-column: 1 / -1; }
+.detail-list > div { display: grid; grid-template-columns: 125px minmax(0,1fr); gap: 4px 16px; padding: 4px 0; }
+.detail-list dd { margin: 0; overflow-wrap: anywhere; }
+.cv-index ul { margin: 0; padding: 0; list-style: none; }
 
 /* A continuous CV with a local contents index and a separate date column. */
 .cv-download { display: inline-flex; align-items: center; gap: 7px; font-weight: 450; font-size: 14px; }
@@ -97,27 +101,24 @@ body > section > .container + .container { margin-top: 36px; }
 .entry-body ul { padding-left: 18px; }
 .entry-body em { color: var(--soft); font-style: normal; }
 
-/* Bibliographic entries keep authors, venue, and the paper action together. */
-.bibliography, .research-projects { max-width: 850px; margin-inline: auto; }
-.bibliography { margin-block: 38px 50px; }
-.bibliography > h3, .research-projects > h3 { font-size: 24px; font-weight: 370; margin: 0 0 15px; }
-.pub-category { padding: 19px 0 24px; border-top: 1px solid var(--line); }
-.pub-category:first-of-type { border-color: var(--ink); }
-.pub-category-title { margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 500; }
-.pub-item { display: grid; grid-template-columns: minmax(0,1fr) 60px; align-items: start; gap: 16px 36px; }
-.pub-paper-title { margin: 0 0 8px; font-size: 22px; font-weight: 400; line-height: 1.35; }
-.pub-paper-title i { font-style: normal; }
-.pub-status { white-space: nowrap; color: var(--soft); font: 400 12px/1 var(--type); }
-.pub-meta { font-size: 14px; }
-.pub-venue { color: var(--soft); }
-.citation-ref { text-align: right; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
-.pub-links a { display: inline-block; margin-top: 8px; padding: 3px 8px; border: 1px solid currentColor; text-decoration: none; font-size: 12px; font-weight: 500; }
-.pub-links a:hover { color: white; background: var(--accent); border-color: var(--accent); }
-.research-projects ol { list-style: none; padding: 0; margin: 0 0 32px; counter-reset: project; border-top: 1px solid var(--ink); }
-.research-projects li { display: grid; grid-template-columns: 25px minmax(0,2fr) minmax(0,3fr); align-items: baseline; gap: 5px 16px; border-bottom: 1px solid var(--line); padding: 14px 0; counter-increment: project; }
-.research-projects li::before { content: counter(project, decimal-leading-zero); color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
-.research-projects h4 { font-size: 16px; font-weight: 450; line-height: 1.45; }
-.research-projects p { margin: 0; font-size: 14px; color: var(--soft); }
+/* Research and contact share the biography's reading measure. */
+.reading-page { width: min(100% - 2 * var(--gutter), 650px); margin: 58px auto 64px; }
+.reading-page h2 { margin: 0 0 26px; font-size: 32px; line-height: 1.2; font-weight: 350; }
+.paper-group { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 24px; padding: 20px 0 24px; border-top: 1px solid var(--line); }
+.paper-group h3 { font-size: 15px; line-height: 1.65; font-weight: 500; }
+.paper-group h3 span { display: block; font-weight: 400; color: var(--soft); }
+.pub-item h4 { margin: 0 0 9px; font-size: 21px; font-weight: 450; line-height: 1.4; }
+.pub-status { color: var(--soft); font: 400 13px/1.4 var(--type); white-space: nowrap; }
+.pub-item p { margin: 3px 0; font-size: 16px; font-weight: 380; line-height: 1.6; }
+.pub-item .venue { color: var(--soft); }
+.pub-links { margin-top: 10px; }
+.pub-links a { display: inline-flex; align-items: center; min-height: 32px; border: 1px solid var(--accent); padding: 2px 10px; font: 500 13px/1.5 var(--type); text-decoration: none; }
+.pub-links a:hover { color: white; background: var(--accent); }
+.research-projects { margin-top: 36px; }
+.research-projects ul { list-style: none; margin: 0; padding: 0; }
+.research-projects li { padding: 12px 0; border-top: 1px solid var(--line); }
+.research-projects h3 { font-size: 17px; line-height: 1.5; font-weight: 480; }
+.research-projects p { margin: 3px 0 0; font-size: 16px; line-height: 1.6; color: var(--soft); }
 
 /* Exhibition catalogue; media remains at the original aspect ratio inside the archive. */
 .artworks-intro { color: var(--soft); margin: 0 0 12px; }
@@ -155,14 +156,13 @@ body > section > .container + .container { margin-top: 36px; }
 .archive-grid figure { margin: 0; }
 .archive-grid img, .archive-grid video { width: 100%; display: block; aspect-ratio: 1; object-fit: contain; background: #f3f4f3; }
 .archive-grid figcaption { color: var(--soft); font-size: 12px; }
-/* A compact correspondence page, led by the two email addresses. */
-.contact-sheet { margin: 48px auto; max-width: 760px; }
-.contact-emails p, .contact-directory p { margin: 0; }
-.contact-emails a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; color: var(--ink); font-size: 30px; font-weight: 330; line-height: 1.55; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
-.contact-emails a:hover { color: var(--accent); text-decoration-color: currentColor; }
-.contact-directory { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; margin-top: 38px; border-top: 1px solid var(--line); padding-top: 20px; }
-.contact-directory address { margin: 0; font-style: normal; }
-.contact-directory ul { display: flex; flex-wrap: wrap; gap: 5px 18px; }
+.contact-book { margin: 0; font-size: 17px; line-height: 1.65; }
+.contact-book > div { display: grid; grid-template-columns: 142px minmax(0,1fr); align-items: baseline; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.contact-book dt { font-size: 15px; }
+.contact-book dd, .contact-book address { margin: 0; font-style: normal; }
+.contact-book a { overflow-wrap: anywhere; }
+.contact-profiles { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
+.contact-profiles a { display: inline-block; padding: 4px 0; }
 @media (max-width: 800px) {
   .cv-layout { grid-template-columns: minmax(140px,20%) minmax(0,1fr); gap: 24px; }
 }
@@ -185,23 +185,21 @@ body > section > .container + .container { margin-top: 36px; }
   .bio-head p, .bio-head a { font-size: 13px; }
   .bio-head a { margin-top: 5px; overflow-wrap: anywhere; }
   .bio-copy { margin-block: 24px; font-size: 16px; }
-  .bio-notes > div { grid-template-columns: 1fr; gap: 3px; }
+  .bio-notes { grid-template-columns: 1fr; gap: 26px; }
+  .detail-list > div { grid-template-columns: 1fr; padding: 6px 0; }
   .cv-layout { display: block; margin-top: 22px; }
   .cv-index { position: static; margin-bottom: 24px; }
   .cv-index ul { display: flex; flex-wrap: wrap; gap: 2px 16px; }
   .cv-index a { text-decoration: underline; text-decoration-color: var(--line); }
   .resume-item.dated { display: block; }
   .entry-date { margin: 0 0 4px; }
-  .bibliography { margin-block: 24px 30px; }
-  .pub-item { display: flex; flex-direction: column; gap: 8px; }
-  .citation-ref { display: flex; align-items: center; gap: 12px; }
-  .pub-links a { margin: 0; }
-  .pub-paper-title { font-size: 19px; }
-  .research-projects li { grid-template-columns: 22px minmax(0,1fr); gap: 4px 8px; }
-  .research-projects p { grid-column: 2; }
-  .contact-sheet { margin-block: 28px; }
-  .contact-emails a { font-size: 20px; line-height: 1.8; }
-  .contact-directory { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+  .reading-page { margin-block: 32px; }
+  .reading-page h2 { font-size: 28px; margin-bottom: 20px; }
+  .paper-group { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+  .paper-group h3 span { display: inline; margin-left: 8px; }
+  .pub-item h4 { font-size: 19px; }
+  .contact-book > div { grid-template-columns: 1fr; }
+  .contact-profiles { gap: 2px 16px; }
   .artwork-item { grid-template: "photo heading" auto "content content" auto / minmax(0,43%) minmax(0,1fr); gap: 10px 14px; }
   .artwork-summary { align-self: center; }
   .artwork-title { font-size: 18px; }

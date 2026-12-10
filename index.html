@@ -25,7 +25,7 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/folio.css?v=bio-1" rel="stylesheet">
+  <link href="assets/css/folio.css?v=reading-1" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Personal - v4.10.0
@@ -71,19 +71,37 @@
         <p>I study how musicians use samples to make music, and how machine learning can help identify those samples in recordings. My research is part of my PhD in Culture Technology at KAIST.</p>
         <p>I studied computer engineering at DGIST before completing my master's at KAIST, where I worked on audio fingerprinting. Alongside my research, I produce music and work in graphic design.</p>
       </div>
-      <dl class="bio-notes">
-        <div>
-          <dt>Research interests</dt>
-          <dd><ul><li>Neural music sampling</li><li>Neural audio fingerprinting</li><li>Neural audio codecs</li><li>Neural audio plugins</li><li>Music information retrieval</li></ul></dd>
-        </div>
-        <div>
-          <dt>Skills</dt>
-          <dd><ul><li>Python <small>100%</small></li><li>C++ <small>90%</small></li><li>C <small>90%</small></li><li>PyTorch <small>95%</small></li><li>Ableton Live <small>90%</small></li><li>Photoshop <small>90%</small></li></ul></dd>
-        </div>
-        <div><dt>Based in</dt><dd>Daejeon, South Korea</dd></div>
-        <div><dt>Born</dt><dd><time datetime="1997-06-27">27 June 1997</time><span id="bio-age"></span></dd></div>
-        <div><dt>Personal email</dt><dd><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></dd></div>
-      </dl>
+      <div class="bio-notes">
+        <section aria-labelledby="bio-interests">
+          <h3 id="bio-interests">Research interests</h3>
+          <ul class="interest-list">
+            <li>Neural music sampling</li>
+            <li>Neural audio fingerprinting</li>
+            <li>Neural audio codecs</li>
+            <li>Neural audio plugins</li>
+            <li>Music information retrieval</li>
+          </ul>
+        </section>
+        <section aria-labelledby="bio-skills">
+          <h3 id="bio-skills">Skills</h3>
+          <dl class="skill-list">
+            <div><dt>Python</dt><dd>100%</dd></div>
+            <div><dt>C++</dt><dd>90%</dd></div>
+            <div><dt>C</dt><dd>90%</dd></div>
+            <div><dt>PyTorch</dt><dd>95%</dd></div>
+            <div><dt>Ableton Live</dt><dd>90%</dd></div>
+            <div><dt>Photoshop</dt><dd>90%</dd></div>
+          </dl>
+        </section>
+        <section class="bio-details" aria-labelledby="bio-details-heading">
+          <h3 id="bio-details-heading">Details</h3>
+          <dl class="detail-list">
+            <div><dt>Based in</dt><dd>Daejeon, South Korea</dd></div>
+            <div><dt>Born</dt><dd><time datetime="1997-06-27">27 June 1997</time><span id="bio-age"></span></dd></div>
+            <div><dt>Personal email</dt><dd><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></dd></div>
+          </dl>
+        </section>
+      </div>
     </div>
   </section><!-- End About Section -->
 
@@ -507,62 +525,43 @@
   </section><!-- End Resume Section -->
 
   <!-- ======= Services Section ======= -->
-  <section id="services" class="services">
-    <div class="container">
-      <header class="section-title">
-        <h2>Research</h2>
-      </header>
-      <section class="bibliography">
-        <h3>Publications</h3>
-        <section class="pub-category">
-          <h4 class="pub-category-title">Journal</h4>
-          <article class="pub-item">
-            <div class="citation">
-              <h5 class="pub-paper-title"> Raveform: A Dataset of DJ Mixes and Structure Annotations for EDM </h5>
-              <div class="pub-meta"> Taejun Kim, <strong>Jongsoo Kim</strong>, Hyungyu Kim, Juhan Nam </div>
-              <div class="pub-meta"> <span class="pub-venue"><i>Transactions of the International Society for Music Information Retrieval</i>, 2026</span> </div>
-            </div>
-            <div class="citation-ref">
-              <span>2026</span>
-              <div class="pub-links">
-                <a href="https://transactions.ismir.net/articles/288/files/69e5eecf0612b.pdf" target="_blank" rel="noopener">PDF</a>
-              </div>
-            </div>
-          </article>
-        </section>
-        <section class="pub-category">
-          <h4 class="pub-category-title">Conference</h4>
-          <article class="pub-item">
-            <div class="citation">
-              <h5 class="pub-paper-title"> <i>StemPrint: Stem-Aware Audio Fingerprinting Framework for Automatic Sample Identification</i> <span class="pub-status">(accepted)</span> </h5>
-              <div class="pub-meta"> <strong>Jongsoo Kim</strong>, Woojin Kang, Juhan Nam </div>
-              <div class="pub-meta"> <span class="pub-venue"><i>Asia-Pacific Signal and Information Processing Association Annual Summit and Conference 2026 (APSIPA ASC 2026)</i></span> </div>
-            </div>
-            <div class="citation-ref">
-              <span>2026</span>
-              <div class="pub-links">
-                <a href="https://stemprint-demo.github.io/" target="_blank" rel="noopener">DEMO</a>
-              </div>
-            </div>
-          </article>
-        </section>
+  <section id="services" class="services" aria-label="Research">
+    <div class="reading-page">
+      <h2>Publications</h2>
+      <section class="paper-group">
+        <h3>Journal <span>2026</span></h3>
+        <article class="pub-item">
+          <h4>Raveform: A Dataset of DJ Mixes and Structure Annotations for EDM</h4>
+          <p class="authors">Taejun Kim, <strong>Jongsoo Kim</strong>, Hyungyu Kim, Juhan Nam</p>
+          <p class="venue"><cite>Transactions of the International Society for Music Information Retrieval</cite></p>
+          <div class="pub-links"><a href="https://transactions.ismir.net/articles/288/files/69e5eecf0612b.pdf" target="_blank" rel="noopener" aria-label="Raveform PDF">PDF</a></div>
+        </article>
+      </section>
+      <section class="paper-group">
+        <h3>Conference <span>2026</span></h3>
+        <article class="pub-item">
+          <h4>StemPrint: Stem-Aware Audio Fingerprinting Framework for Automatic Sample Identification <span class="pub-status">(accepted)</span></h4>
+          <p class="authors"><strong>Jongsoo Kim</strong>, Woojin Kang, Juhan Nam</p>
+          <p class="venue"><cite>Asia-Pacific Signal and Information Processing Association Annual Summit and Conference 2026 (APSIPA ASC 2026)</cite></p>
+          <div class="pub-links"><a href="https://stemprint-demo.github.io/" target="_blank" rel="noopener" aria-label="StemPrint demo">DEMO</a></div>
+        </article>
       </section>
       <section class="research-projects">
-        <h3>Projects</h3>
-        <ol>
+        <h2>Projects</h2>
+        <ul>
           <li>
-            <h4>Broadcast Monitoring (MS Thesis)</h4>
+            <h3>Broadcast Monitoring (MS Thesis)</h3>
             <p>Neural Audio Fingerprinting for Broadcast Monitoring with Source Separation</p>
           </li>
           <li>
-            <h4><a href="GCT634_Final_Project.pdf" target="_blank" rel="noopener">Audio Fingerprinting</a></h4>
+            <h3><a href="GCT634_Final_Project.pdf" target="_blank" rel="noopener">Audio Fingerprinting</a></h3>
             <p>Neural Audio Fingerprinting with Contrastive Learning</p>
           </li>
           <li>
-            <h4><a href="GCT535_Final_Project.pdf" target="_blank" rel="noopener">Applying Audio Effects to Image</a></h4>
-            <p>We Applied the Audio Effects(Filter, Reverb, Delay, Compressor) to Image Domain</p>
+            <h3><a href="GCT535_Final_Project.pdf" target="_blank" rel="noopener">Applying Audio Effects to Image</a></h3>
+            <p>Applying audio filters, reverb, delay, and compression to images.</p>
           </li>
-        </ol>
+        </ul>
       </section>
     </div>
   </section><!-- End Services Section -->
@@ -915,47 +914,35 @@
   </section><!-- End Portfolio Section -->
 
   <!-- ======= Contact Section ======= -->
-  <section id="contact" class="contact">
-    <div class="container">
-      <header class="section-title">
-        <h2>Contact</h2>
-      </header>
-      <div class="contact-sheet">
-        <section class="contact-emails">
-          <h3>Email Me</h3>
-          <p><a href="mailto:jongsoo.kim@kaist.ac.kr">jongsoo.kim@kaist.ac.kr</a></p>
-          <p><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></p>
-        </section>
-        <div class="contact-directory">
-          <section>
-            <h3>My Address</h3>
-            <address>
-              <p>291 Daehak-ro, Yuseong-gu, Daejeon (34141)</p>
-              <p>N25 #3236, KAIST, South Korea</p>
-            </address>
-          </section>
-          <section>
-            <h3>Social Profiles</h3>
-            <ul>
-              <li>
-                <a href="https://www.facebook.com/white.with.mac/" class="facebook" aria-label="Facebook" target="_blank" rel="noopener">Facebook</a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/white.jongsookim/" class="instagram" aria-label="Instagram" target="_blank" rel="noopener">Instagram</a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" class="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener">LinkedIn</a>
-              </li>
-              <li>
-                <a href="https://github.com/white-df" class="github" aria-label="GitHub" target="_blank" rel="noopener">GitHub</a>
-              </li>
-              <li>
-                <a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" class="youtube" aria-label="YouTube" target="_blank" rel="noopener">YouTube</a>
-              </li>
-            </ul>
-          </section>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="reading-page">
+      <h2 id="contact-title">Contact</h2>
+      <dl class="contact-book">
+        <div>
+          <dt>Academic email</dt>
+          <dd><a href="mailto:jongsoo.kim@kaist.ac.kr">jongsoo.kim@kaist.ac.kr</a></dd>
         </div>
-      </div>
+        <div>
+          <dt>Personal email</dt>
+          <dd><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Office</dt>
+          <dd><address>N25 #3236, KAIST<br>291 Daehak-ro, Yuseong-gu<br>Daejeon 34141, South Korea</address></dd>
+        </div>
+        <div>
+          <dt>Social profiles</dt>
+          <dd>
+            <ul class="contact-profiles">
+              <li><a href="https://github.com/white-df" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.instagram.com/white.jongsookim/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://www.facebook.com/white.with.mac/" target="_blank" rel="noopener">Facebook</a></li>
+              <li><a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" target="_blank" rel="noopener">YouTube</a></li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section><!-- End Contact Section -->
 
