@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" fill="none">
+  <title>Conceptual overview of broadcast music identification</title>
+  <rect width="720" height="248" fill="#f4f7f6"/>
+  <g stroke="#22665f" stroke-width="6" stroke-linecap="round">
+    <path d="M60 100v12m10-32v52m10-38v24m10-62v98m10-74v50m10-36v22m10-47v70m10-40v12m10-27v42m10-55v66m10-43v18"/>
+    <path d="M304 91v14m11-35v55m11-44v28m11-53v73m11-54v40m11-20v16m11-41v55m11-32v14m11-32v48m11-38v25"/>
+    <path opacity=".35" d="M304 150h16l8-8 12 15 10-12 12 6h14l8-6 7 4h12"/>
+  </g>
+  <g stroke="#8c9b98" stroke-width="2.5">
+    <path d="M201 106h62m-8-7 8 7-8 7m194-7h62m-8-7 8 7-8 7"/>
+  </g>
+  <g fill="#22665f">
+    <path d="M549 72h10v68h-10zm17 0h4v68h-4zm11 0h8v68h-8zm15 0h12v68h-12zm19 0h5v68h-5zm12 0h9v68h-9zm16 0h4v68h-4zm11 0h7v68h-7z"/>
+  </g>
+  <g fill="#233c39" font-family="Arial, sans-serif" font-size="21" text-anchor="middle">
+    <text x="110" y="201">Broadcast mix</text>
+    <text x="355" y="201">Source separation</text>
+    <text x="603" y="201">Music fingerprint</text>
+  </g>
+</svg>

@@ -25,7 +25,7 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/folio.css?v=symbols-1" rel="stylesheet">
+  <link href="assets/css/folio.css?v=project-notes-1" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Personal - v4.10.0
@@ -61,11 +61,16 @@
     <div class="bio-page">
       <header class="bio-head">
         <img src="assets/img/me.jpg" width="4284" height="5712" alt="Jongsoo Kim">
-        <div>
+        <div class="bio-identity">
           <h2 id="bio-name">Jongsoo Kim</h2>
           <p><span>PhD candidate</span>Music and Audio Computing Lab, KAIST</p>
           <a href="mailto:jongsoo.kim@kaist.ac.kr">jongsoo.kim@kaist.ac.kr</a>
         </div>
+        <dl class="detail-list" aria-label="Details">
+          <div><dt>Based in</dt><dd>Daejeon, South Korea</dd></div>
+          <div><dt>Born</dt><dd><time datetime="1997-06-27">27 June 1997</time><span id="bio-age"></span></dd></div>
+          <div><dt>Personal email</dt><dd><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></dd></div>
+        </dl>
       </header>
       <div class="bio-copy">
         <p>I study how musicians use samples to make music, and how machine learning can help identify those samples in recordings. My research is part of my PhD in Culture Technology at KAIST.</p>
@@ -77,29 +82,20 @@
           <ul class="interest-list">
             <li><i class="folio-glyph ri-music-2-line" aria-hidden="true"></i>Neural music sampling</li>
             <li><i class="folio-glyph ri-fingerprint-line" aria-hidden="true"></i>Neural audio fingerprinting</li>
-            <li><i class="folio-glyph ri-disc-line" aria-hidden="true"></i>Neural audio codecs</li>
             <li><i class="folio-glyph ri-sound-module-fill" aria-hidden="true"></i>Neural audio plugins</li>
             <li><i class="folio-glyph ri-search-2-line" aria-hidden="true"></i>Music information retrieval</li>
           </ul>
         </section>
         <section aria-labelledby="bio-skills">
           <h3 id="bio-skills">Skills</h3>
-          <dl class="skill-list">
-            <div><dt>Python</dt><dd>100%</dd></div>
-            <div><dt>C++</dt><dd>90%</dd></div>
-            <div><dt>C</dt><dd>90%</dd></div>
-            <div><dt>PyTorch</dt><dd>95%</dd></div>
-            <div><dt>Ableton Live</dt><dd>90%</dd></div>
-            <div><dt>Photoshop</dt><dd>90%</dd></div>
-          </dl>
-        </section>
-        <section class="bio-details" aria-labelledby="bio-details-heading">
-          <h3 id="bio-details-heading">Details</h3>
-          <dl class="detail-list">
-            <div><dt>Based in</dt><dd>Daejeon, South Korea</dd></div>
-            <div><dt>Born</dt><dd><time datetime="1997-06-27">27 June 1997</time><span id="bio-age"></span></dd></div>
-            <div><dt>Personal email</dt><dd><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></dd></div>
-          </dl>
+          <ul class="skill-list">
+            <li class="skill-python" tabindex="0" aria-describedby="skill-tip-python"><img src="assets/skills/python.svg" width="32" height="32" alt="Python"><span class="folio-tip" role="tooltip" id="skill-tip-python">Python · 100%</span></li>
+            <li class="skill-cplusplus" tabindex="0" aria-describedby="skill-tip-cplusplus"><img src="assets/skills/cplusplus.svg" width="32" height="32" alt="C++"><span class="folio-tip" role="tooltip" id="skill-tip-cplusplus">C++ · 90%</span></li>
+            <li class="skill-c" tabindex="0" aria-describedby="skill-tip-c"><img src="assets/skills/c.svg" width="32" height="32" alt="C"><span class="folio-tip" role="tooltip" id="skill-tip-c">C · 90%</span></li>
+            <li class="skill-pytorch" tabindex="0" aria-describedby="skill-tip-pytorch"><img src="assets/skills/pytorch.svg" width="32" height="32" alt="PyTorch"><span class="folio-tip" role="tooltip" id="skill-tip-pytorch">PyTorch · 95%</span></li>
+            <li class="skill-abletonlive" tabindex="0" aria-describedby="skill-tip-abletonlive"><img src="assets/skills/abletonlive.svg" width="32" height="32" alt="Ableton Live"><span class="folio-tip" role="tooltip" id="skill-tip-abletonlive">Ableton Live · 90%</span></li>
+            <li class="skill-adobephotoshop" tabindex="0" aria-describedby="skill-tip-adobephotoshop"><img src="assets/skills/adobephotoshop.svg" width="32" height="32" alt="Photoshop"><span class="folio-tip" role="tooltip" id="skill-tip-adobephotoshop">Photoshop · 90%</span></li>
+          </ul>
         </section>
       </div>
     </div>
@@ -552,14 +548,49 @@
           <li>
             <h3>Broadcast Monitoring (MS Thesis)</h3>
             <p>Neural Audio Fingerprinting for Broadcast Monitoring with Source Separation</p>
+            <details class="project-more">
+              <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="visually-hidden"> about broadcast monitoring</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+              <div class="project-body">
+                <h4>Overview</h4>
+                <p>How can a monitoring system identify a song when dialogue and other sounds share the broadcast mix? This thesis studies source separation and neural audio fingerprinting as a way to isolate the music and match it to a reference recording.</p>
+                <figure>
+                  <img src="assets/research/broadcast-concept.svg" width="720" height="248" alt="A broadcast mix passes through source separation before its music fingerprint is extracted." loading="lazy">
+                  <figcaption>Conceptual overview of the research question, not a figure from the thesis.</figcaption>
+                </figure>
+              </div>
+            </details>
           </li>
           <li>
             <h3><a href="GCT634_Final_Project.pdf" target="_blank" rel="noopener">Audio Fingerprinting</a></h3>
             <p>Neural Audio Fingerprinting with Contrastive Learning</p>
+            <details class="project-more">
+              <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="visually-hidden"> about audio fingerprinting</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+              <div class="project-body">
+                <h4>Abstract</h4>
+                <p>How much of a song does a system need to hear to recognize it through distortion? We trained encoders on short spectrogram excerpts and varied the query length and fingerprint size. Attention helped identify very short clips, while simpler models performed better for some longer queries.</p>
+                <figure>
+                  <img src="assets/research/fingerprinting-encoder.webp" width="952" height="725" alt="Overlapping audio segments become mel spectrograms, pass through an encoder, and are projected into fingerprint vectors." loading="lazy">
+                  <figcaption>Figure 1 from the project report. Jongsoo Kim, Hyunjae Kim, and Hail Song. <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</figcaption>
+                </figure>
+                <a class="project-report" href="GCT634_Final_Project.pdf" target="_blank" rel="noopener">Project report (PDF)</a>
+              </div>
+            </details>
           </li>
           <li>
             <h3><a href="GCT535_Final_Project.pdf" target="_blank" rel="noopener">Applying Audio Effects to Image</a></h3>
             <p>Applying audio filters, reverb, delay, and compression to images.</p>
+            <details class="project-more">
+              <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="visually-hidden"> about audio effects on images</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+              <div class="project-body">
+                <h4>Abstract</h4>
+                <p>What does reverb look like? We built a JUCE and OpenCV application that applies audio effects to images. Moving a slider changes the image almost immediately: compression dims bright pixels, while filtering and reverb can repeat edges into visible patterns.</p>
+                <figure>
+                  <img src="assets/research/image-effects-interface.webp" width="1162" height="640" alt="The project interface shows controls for filter, delay, reverb and compression beside an image after processing." loading="lazy">
+                  <figcaption>Figure 10 from the project report. Hounsu Kim and Jongsoo Kim. <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</figcaption>
+                </figure>
+                <a class="project-report" href="GCT535_Final_Project.pdf" target="_blank" rel="noopener">Project report (PDF)</a>
+              </div>
+            </details>
           </li>
         </ul>
       </section>
@@ -934,11 +965,11 @@
           <dt>Social profiles</dt>
           <dd>
             <ul class="contact-profiles">
-              <li><a href="https://github.com/white-df" target="_blank" rel="noopener"><i class="folio-glyph bi bi-github" aria-hidden="true"></i>GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" target="_blank" rel="noopener"><i class="folio-glyph bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
-              <li><a href="https://www.instagram.com/white.jongsookim/" target="_blank" rel="noopener"><i class="folio-glyph bi bi-instagram" aria-hidden="true"></i>Instagram</a></li>
-              <li><a href="https://www.facebook.com/white.with.mac/" target="_blank" rel="noopener"><i class="folio-glyph bi bi-facebook" aria-hidden="true"></i>Facebook</a></li>
-              <li><a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" target="_blank" rel="noopener"><i class="folio-glyph bi bi-youtube" aria-hidden="true"></i>YouTube</a></li>
+              <li><a href="https://github.com/white-df" target="_blank" rel="noopener" aria-label="GitHub"><i class="folio-glyph bi bi-github" aria-hidden="true"></i><span class="folio-tip" aria-hidden="true">GitHub</span></a></li>
+              <li><a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="folio-glyph bi bi-linkedin" aria-hidden="true"></i><span class="folio-tip" aria-hidden="true">LinkedIn</span></a></li>
+              <li><a href="https://www.instagram.com/white.jongsookim/" target="_blank" rel="noopener" aria-label="Instagram"><i class="folio-glyph bi bi-instagram" aria-hidden="true"></i><span class="folio-tip" aria-hidden="true">Instagram</span></a></li>
+              <li><a href="https://www.facebook.com/white.with.mac/" target="_blank" rel="noopener" aria-label="Facebook"><i class="folio-glyph bi bi-facebook" aria-hidden="true"></i><span class="folio-tip" aria-hidden="true">Facebook</span></a></li>
+              <li><a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" target="_blank" rel="noopener" aria-label="YouTube"><i class="folio-glyph bi bi-youtube" aria-hidden="true"></i><span class="folio-tip" aria-hidden="true">YouTube</span></a></li>
             </ul>
           </dd>
         </div>
