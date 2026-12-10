@@ -40,7 +40,7 @@ img { max-width: 100%; }
 #navbar .nav-link[aria-current="page"] { font-weight: 500; }
 body > section { display: none; }
 body > section.section-show { display: block; }
-body > section > .container, .credits {
+body > section > :is(.container, .bio-page, .reading-page), .credits {
   width: min(calc(100% - 2 * var(--gutter)), var(--page)); max-width: none; padding: 0; margin-inline: auto;
 }
 body > section > .container:first-child { padding-top: 32px; }
@@ -60,7 +60,7 @@ body > section > .container + .container { margin-top: 36px; }
 .home-index h1 { margin: 0; font-size: 56px; line-height: 1.15; font-weight: 300; }
 .home-index p { max-width: 60ch; margin: 12px 0 0; font-size: 17px; color: var(--soft); text-wrap: balance; }
 
-.bio-page { width: min(100% - 2 * var(--gutter), 650px); margin: 58px auto 64px; }
+.bio-page, .reading-page { margin-block: 58px 64px; }
 .bio-head { display: grid; grid-template-columns: min(36%, 224px) minmax(0,1fr); grid-template-rows: auto auto; align-content: center; gap: 16px 28px; }
 .bio-head img { display: block; width: 100%; height: auto; grid-row: span 2; align-self: center; }
 .bio-identity { align-self: end; }
@@ -70,6 +70,7 @@ body > section > .container + .container { margin-top: 36px; }
 .bio-identity a { display: inline-block; margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
 .bio-copy { margin: 28px 0; font-size: 15px; line-height: 1.7; }
 .bio-copy p { margin: 0 0 12px; }
+.bio-copy p, .project-body p { max-inline-size: 85ch; }
 .bio-notes {
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 30px 48px;
   padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 390;
@@ -111,8 +112,6 @@ body > section > .container + .container { margin-top: 36px; }
 .entry-body ul { padding-left: 18px; }
 .entry-body em { color: var(--soft); font-style: normal; }
 
-/* Research and contact share the biography's reading measure. */
-.reading-page { width: min(100% - 2 * var(--gutter), 650px); margin: 58px auto 64px; }
 .reading-page h2 { margin: 0 0 26px; font-size: 32px; line-height: 1.2; font-weight: 350; }
 .paper-group { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 24px; padding: 20px 0 24px; border-top: 1px solid var(--line); }
 .paper-group h3 { font-size: 15px; line-height: 1.65; font-weight: 500; }
@@ -203,7 +202,7 @@ body > section > .container + .container { margin-top: 36px; }
   body > section > .container:first-child { padding-top: 20px; }
   .section-title { margin-bottom: 20px; }
   .section-title h2 { font-size: 28px; }
-  .bio-page { margin-block: 32px; }
+  .bio-page, .reading-page { margin-block: 32px; }
   .bio-head { gap: 16px; }
   .bio-head h2 { font-size: 28px; }
   .bio-head p, .bio-identity a { font-size: 14px; }
@@ -217,7 +216,6 @@ body > section > .container + .container { margin-top: 36px; }
   .cv-index a { text-decoration: underline; text-decoration-color: var(--line); }
   .resume-item.dated { display: block; }
   .entry-date { margin: 0 0 4px; }
-  .reading-page { margin-block: 32px; }
   .reading-page h2 { font-size: 28px; margin-bottom: 20px; }
   .paper-group { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
   .paper-group h3 span { display: inline; margin-left: 8px; }
