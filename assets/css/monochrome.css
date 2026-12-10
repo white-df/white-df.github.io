@@ -13,6 +13,7 @@
   --weight-heading: 500;
   --weight-emphasis: 650;
   --ink: #171717;
+  --accent: #176864;
   --secondary: #535353;
   --muted: #666;
   --rule: #dadada;
@@ -27,7 +28,7 @@ strong { font-weight: var(--weight-emphasis); }
 ::selection { background: #222; color: white; }
 a, a:hover, a:focus { color: var(--ink); text-underline-offset: .2em; }
 a:focus-visible, summary:focus-visible, button:focus-visible,
-.artwork-options input:focus-visible + span, .artworks summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.artwork-options input:focus-visible + span, .artworks summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .portfolio-site { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
 
 /* A single masthead and page margin for every tab. */
@@ -56,7 +57,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible,
 .navbar a::before { content: none; }
 .navbar a[aria-current="page"] { font-weight: var(--weight-heading); }
 .navbar .active, .navbar .active:focus, .navbar li:hover > a {
-  color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px;
 }
 body > section { position: static; display: none; width: 100%; opacity: 1; overflow: visible; transition: none; }
 body > section.section-show { display: block; padding: 0 0 32px; }
@@ -69,7 +70,7 @@ section .container { background: none; padding-block: 36px 0; }
 .section-title h2::after { content: none; }
 .section-title p { font-size: 16px; color: var(--muted); }
 .cv-download, .pub-links a, .artwork-source, .contact .info-box p a {
-  color: var(--ink); font-size: 14px; text-decoration: underline; text-underline-offset: 3px;
+  color: var(--accent); font-size: 14px; font-weight: var(--weight-label); text-decoration: underline; text-underline-offset: 3px;
 }
 .cv-download i { margin-right: 5px; }
 .social-links { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -94,7 +95,7 @@ section .container { background: none; padding-block: 36px 0; }
 .selection-row strong { display: block; font-size: 21px; font-weight: var(--weight-heading); }
 .selection-row small, .selection-category, .selection-year { color: var(--secondary); font-size: 13px; }
 .selection-year { font-variant-numeric: tabular-nums; }
-.selection-row:hover strong, .selection-row:focus-visible strong { text-decoration: underline; text-decoration-thickness: 1px; }
+.selection-row:hover strong, .selection-row:focus-visible strong { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
 .credits {
   position: static; z-index: auto; margin-top: auto; border-top: 1px solid var(--rule);
   padding-block: 16px; text-align: left; background: var(--paper); color: var(--muted); font-size: 12px;
@@ -146,7 +147,7 @@ section .container { background: none; padding-block: 36px 0; }
 .services .icon-box .icon { display: none; }
 .services .icon-box h4, .services .icon-box:hover h4 { margin-bottom: 5px; color: var(--ink); font: var(--weight-heading) 16px/1.5 var(--type); }
 .services .icon-box p, .services .icon-box:hover p { color: var(--secondary); }
-.services .icon-box h4 a, .services .icon-box:hover h4 a { color: var(--ink); text-decoration: underline; }
+.services .icon-box h4 a, .services .icon-box:hover h4 a { color: var(--accent); text-decoration: underline; }
 
 /* Exhibitions retain their original media, scale and disclosure controls. */
 .artwork-year > h3, .artwork-title { font-family: var(--type); color: var(--ink); }
@@ -156,8 +157,9 @@ section .container { background: none; padding-block: 36px 0; }
 .artworks-intro, .artwork-date, .artwork-venue, .artwork-meta, .artwork-archive small,
 .archive-grid figcaption, .artwork-note summary, .artwork-options label > span { color: var(--secondary); }
 .artwork-role, [data-role="support"] > .artwork-summary .artwork-role { color: var(--ink); font-weight: var(--weight-heading); }
+.artwork-item[data-role="artist"] .artwork-role::before { background: var(--accent); }
 [data-role="support"] > .artwork-summary .artwork-role::before { background: transparent; border: 1px solid currentColor; border-radius: 0; }
-.artwork-options input:checked + span, .artwork-options label:hover > span { color: var(--ink); border-color: var(--ink); }
+.artwork-options input:checked + span, .artwork-options label:hover > span { color: var(--ink); border-color: var(--accent); }
 .artwork-options input:checked + span, .artwork-archive summary { font-weight: var(--weight-heading); }
 .artwork-options, .artwork-item, .artwork-archive { border-color: var(--rule); }
 .artwork-year > h3::after { background: var(--rule); }
