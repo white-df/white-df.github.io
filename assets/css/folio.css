@@ -76,16 +76,15 @@ body > section > .container + .container { margin-top: 36px; }
 }
 .bio-notes h3 { margin: 0 0 12px; font-size: 19px; font-weight: 500; line-height: 1.35; }
 .interest-list, .skill-list, .detail-list { margin: 0; padding: 0; list-style: none; }
-.interest-list li { padding: 5px 0; line-height: 1.5; }
+.interest-list li { display: flex; align-items: center; gap: 7px; padding: 5px 0; line-height: 1.5; }
 .folio-glyph { display: inline-block; margin-inline-end: .45em; line-height: 1; }
-.interest-list li { display: flex; align-items: baseline; }
-.interest-list .folio-glyph { color: var(--accent); flex: none; }
+.interest-list .folio-glyph { display: grid; place-items: center; flex: none; width: 1em; height: 1em; margin: 0; color: var(--accent); }
 .skill-list { display: grid; grid-template-columns: repeat(3,44px); gap: 9px 14px; }
 .skill-list li, .contact-profiles a { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; }
-.skill-list img { width: 27px; height: 27px; object-fit: contain; opacity: .86; }
-.skill-list .skill-c img { width: 25px; height: 25px; }
-.skill-list .skill-abletonlive img { width: 34px; }
-.skill-list .skill-pytorch img { width: 30px; height: 30px; }
+.skill-list img { width: 21px; height: 21px; object-fit: contain; opacity: .86; }
+.skill-list .skill-c img { width: 20px; height: 20px; }
+.skill-list .skill-abletonlive img { width: 27px; }
+.skill-list .skill-pytorch img { width: 23px; height: 23px; }
 .folio-tip { position: absolute; z-index: 2; top: calc(100% + 2px); padding: 3px 8px; border-radius: 4px; background: var(--ink); color: white; font: 400 12px/1.5 var(--type); white-space: nowrap; pointer-events: none; visibility: hidden; }
 :is(.skill-list li, .contact-profiles a):is(:hover, :focus) .folio-tip { visibility: visible; }
 .skill-list li:first-child .folio-tip, .skill-list li:nth-child(4) .folio-tip { left: 0; }
@@ -185,7 +184,7 @@ body > section > .container + .container { margin-top: 36px; }
 .contact-book dd, .contact-book address { margin: 0; font-style: normal; }
 .contact-book a { overflow-wrap: anywhere; }
 .contact-profiles { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 6px; list-style: none; }
-.contact-profiles a { color: var(--ink); font-size: 22px; text-decoration: none; }
+.contact-profiles a { color: var(--ink); font-size: 17px; text-decoration: none; }
 .contact-profiles a:hover, .contact-profiles a:focus-visible { color: var(--accent); }
 .contact-profiles .folio-glyph { margin: 0; }
 @media (max-width: 800px) {
