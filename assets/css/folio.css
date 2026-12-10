@@ -7,6 +7,7 @@
   font-display: swap;
 }
 :root {
+  scroll-behavior: auto;
   --paper: #fff;
   --ink: #1a1b1b;
   --soft: #555958;
@@ -59,55 +60,62 @@ body > section > .container + .container { margin-top: 36px; }
 .home-index h1 { margin: 0; font-size: 56px; line-height: 1.15; font-weight: 300; }
 .home-index p { max-width: 60ch; margin: 12px 0 0; font-size: 17px; color: var(--soft); text-wrap: balance; }
 
-/* Biography and qualifications. */
-.about-me img { width: 100%; max-width: 280px; height: auto; display: block; }
-.about-me .content h3 { max-width: 32ch; font-size: 26px; line-height: 1.3; font-weight: 450; }
-.about-me .fst-italic { margin: 8px 0 20px; color: var(--soft); font-style: normal !important; }
-.about-me ul { padding: 0; list-style: none; }
-.about-me li { border-top: 1px solid var(--line); padding: 6px 0; font-size: 14px; overflow-wrap: anywhere; }
-.about-me li i { display: none; }
-.about-me li strong { margin-right: 4px; font-weight: 500; }
-.about-me .content > p:last-child { margin: 0; max-width: 75ch; }
-.skills .section-title, .interests .section-title { border-top: 1px solid var(--ink); padding-top: 10px; margin-bottom: 16px; }
-.skills .section-title h2, .interests .section-title h2 { font-size: 22px; font-weight: 450; }
-.skills .progress { background: transparent; display: block; height: auto; border-radius: 0; margin-bottom: 14px; }
-.skill { display: flex; justify-content: space-between; font-size: 14px; }
-.val { font-style: normal; color: var(--soft); }
-.progress-bar-wrap { background: #ebedec; margin-top: 5px; }
-.skills .progress-bar { height: 2px; background: var(--ink); }
-.interests .icon-box { display: flex; align-items: baseline; gap: 8px; }
-.interests .icon-box i { color: var(--accent) !important; }
-.interests .icon-box h3 { font-size: 14px; font-weight: 400; line-height: 1.5; }
-.cv-download { display: inline-flex; align-items: center; gap: 7px; font-weight: 450; font-size: 14px; }
-.resume .row { --bs-gutter-x: 2.5rem; }
-.resume-title { margin: 20px 0 0; border-top: 1px solid var(--ink); padding-top: 10px; font-size: 21px; font-weight: 450; }
-.resume-title:first-child { margin-top: 0; }
-.resume-item { display: flow-root; padding: 14px 0; font-size: 14px; }
-.resume-item + .resume-item { border-top: 1px solid var(--line); }
-.resume-item h4 { font-size: 16px; line-height: 1.45; font-weight: 550; margin: 0 0 3px; }
-.resume-item h5, .pub-year { color: var(--soft); font: 400 12px/1.6 var(--type); font-variant-numeric: tabular-nums; }
-.resume-item h5 { margin-bottom: 8px; }
-.resume-item p, .resume-item ul { margin: 3px 0; }
-.resume-item ul { padding-left: 18px; }
-.resume-item em { color: var(--soft); }
+/* The profile reads as a letter, with a small register for reference. */
+.profile {
+  display: grid; grid-template-columns: minmax(0,62ch) minmax(155px,242px);
+  align-items: center; justify-content: space-between; gap: 32px 6%; margin-block: 40px 54px;
+}
+.profile-story h3 { max-width: 24ch; font-size: 32px; line-height: 1.25; font-weight: 370; text-wrap: balance; }
+.profile-story p { margin: 18px 0 0; font-size: 16px; line-height: 1.8; }
+.profile-story .profile-affiliation { margin: 0 0 12px; font-size: 14px; font-weight: 450; color: var(--accent); }
+.profile-photo { display: block; width: 100%; height: auto; aspect-ratio: 3/4; }
+.profile-register { display: grid; grid-template-columns: 1fr .8fr 1.18fr; gap: 36px; border-top: 1px solid var(--ink); padding-block: 22px; }
+.profile-register h3, .contact-sheet h3 { margin: 0 0 14px; font-size: 14px; font-weight: 550; }
+.profile-topics, .profile-data, .cv-index ul, .contact-directory ul { margin: 0; padding: 0; list-style: none; }
+.profile-register li, .profile-data > div { margin: 0 0 6px; font-size: 14px; }
+.profile-data > div { display: grid; grid-template-columns: minmax(42px,auto) minmax(0,1fr); gap: 4px 12px; align-items: baseline; }
+.profile-data dt { font-weight: 350; }
+.profile-data dd { margin: 0; text-align: right; color: var(--soft); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.profile-data a { color: inherit; }
 
-/* Publications are citations with category and year in the margin. */
-.publications-wrap .pub-title { font-size: 23px; font-weight: 450; }
-.pub-category { display: grid; grid-template-columns: minmax(96px,17%) minmax(0,1fr); gap: 16px; border-top: 1px solid var(--ink); padding-top: 16px; }
-.pub-category-title { font-size: 15px; font-weight: 450; }
-.pub-top { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 12px; }
-.pub-year { padding-top: 3px; }
-.pub-paper-title { font-size: 20px; font-weight: 500; line-height: 1.4; }
+/* A continuous CV with a local contents index and a separate date column. */
+.cv-download { display: inline-flex; align-items: center; gap: 7px; font-weight: 450; font-size: 14px; }
+.cv-layout { display: grid; grid-template-columns: minmax(160px,20%) minmax(0,1fr); align-items: start; gap: 6%; margin-block: 38px 30px; }
+.cv-index { position: sticky; top: 20px; }
+.cv-index a { display: block; width: fit-content; padding-block: 5px; color: var(--soft); font-size: 14px; text-decoration: none; }
+.cv-index a:hover { color: var(--accent); text-decoration: underline; }
+.cv-group + .cv-group { margin-top: 38px; }
+.cv-group-title { border-bottom: 1px solid var(--ink); padding-bottom: 8px; scroll-margin-top: 20px; font-size: 22px; font-weight: 400; line-height: 1.35; }
+.resume-item { padding-block: 16px; font-size: 14px; }
+.resume-item + .resume-item { border-top: 1px solid var(--line); }
+.resume-item.dated { display: grid; grid-template-columns: minmax(118px,22%) minmax(0,1fr); gap: 18px; }
+.entry-date { margin: 2px 0 0; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.entry-body h4 { font-size: 17px; font-weight: 500; line-height: 1.4; }
+.entry-body p, .entry-body ul { margin: 5px 0 0; }
+.entry-body ul { padding-left: 18px; }
+.entry-body em { color: var(--soft); font-style: normal; }
+
+/* Bibliographic entries keep authors, venue, and the paper action together. */
+.bibliography, .research-projects { max-width: 850px; margin-inline: auto; }
+.bibliography { margin-block: 38px 50px; }
+.bibliography > h3, .research-projects > h3 { font-size: 24px; font-weight: 370; margin: 0 0 15px; }
+.pub-category { padding: 19px 0 24px; border-top: 1px solid var(--line); }
+.pub-category:first-of-type { border-color: var(--ink); }
+.pub-category-title { margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 500; }
+.pub-item { display: grid; grid-template-columns: minmax(0,1fr) 60px; align-items: start; gap: 16px 36px; }
+.pub-paper-title { margin: 0 0 8px; font-size: 22px; font-weight: 400; line-height: 1.35; }
 .pub-paper-title i { font-style: normal; }
-.pub-status { margin-left: 3px; white-space: nowrap; font: 400 12px/1.4 var(--type); color: var(--soft); }
-.pub-meta { font-size: 14px; margin-top: 4px; }
+.pub-status { white-space: nowrap; color: var(--soft); font: 400 12px/1 var(--type); }
+.pub-meta { font-size: 14px; }
 .pub-venue { color: var(--soft); }
-.pub-links { margin-top: 12px; }
-.pub-links a { display: inline-block; border: 1px solid currentColor; padding: 2px 10px; text-decoration: none; font-size: 12px; font-weight: 500; }
-.services .icon-box { width: 100%; border-top: 1px solid var(--line); padding: 12px 0; }
-.services .icon-box .icon { display: none; }
-.services .icon-box h4 { font-size: 17px; font-weight: 500; }
-.services .icon-box p { color: var(--soft); font-size: 14px; margin: 5px 0 0; }
+.citation-ref { text-align: right; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pub-links a { display: inline-block; margin-top: 8px; padding: 3px 8px; border: 1px solid currentColor; text-decoration: none; font-size: 12px; font-weight: 500; }
+.pub-links a:hover { color: white; background: var(--accent); border-color: var(--accent); }
+.research-projects ol { list-style: none; padding: 0; margin: 0 0 32px; counter-reset: project; border-top: 1px solid var(--ink); }
+.research-projects li { display: grid; grid-template-columns: 25px minmax(0,2fr) minmax(0,3fr); align-items: baseline; gap: 5px 16px; border-bottom: 1px solid var(--line); padding: 14px 0; counter-increment: project; }
+.research-projects li::before { content: counter(project, decimal-leading-zero); color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+.research-projects h4 { font-size: 16px; font-weight: 450; line-height: 1.45; }
+.research-projects p { margin: 0; font-size: 14px; color: var(--soft); }
 
 /* Exhibition catalogue; media remains at the original aspect ratio inside the archive. */
 .artworks-intro { color: var(--soft); margin: 0 0 12px; }
@@ -145,35 +153,22 @@ body > section > .container + .container { margin-top: 36px; }
 .archive-grid figure { margin: 0; }
 .archive-grid img, .archive-grid video { width: 100%; display: block; aspect-ratio: 1; object-fit: contain; background: #f3f4f3; }
 .archive-grid figcaption { color: var(--soft); font-size: 12px; }
-.contact .row { display: block; margin: 0; }
-.contact .row > div { width: 100%; padding: 0; margin: 0 !important; }
-.contact .info-box { padding: 18px 0; width: 100%; display: grid; grid-template-columns: minmax(120px,30%) minmax(0,1fr); gap: 3px 14px; border-top: 1px solid var(--line); align-items: baseline; }
-.info-box > i { display: none; }
-.info-box h3 { grid-row: 1 / span 2; font-size: 16px; }
-.info-box p { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
-.info-box .social-links { margin-left: -8px; }
-
-@media (min-width: 1120px) {
-  .artwork-year {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 0 28px;
-    align-items: start;
-  }
-  .artwork-year > h3, .artwork-year > [data-role="artist"],
-  .artwork-year > article:only-of-type { grid-column: 1 / -1; }
-  .artwork-year > [data-role="support"]:not(:only-of-type) {
-    grid-template: "photo" auto "heading" auto "content" auto / minmax(0,1fr);
-    row-gap: 10px;
-  }
-  .artwork-year > [data-role="support"]:not(:only-of-type) .artwork-cover { aspect-ratio: 16/8; }
-  .artwork-year > [data-role="support"]:not(:only-of-type) .artwork-summary {
-    display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 3px 12px;
-  }
+/* A compact correspondence page, led by the two email addresses. */
+.contact-sheet { margin: 48px auto; max-width: 760px; }
+.contact-emails p, .contact-directory p { margin: 0; }
+.contact-emails a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; color: var(--ink); font-size: 30px; font-weight: 330; line-height: 1.55; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+.contact-emails a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.contact-directory { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; margin-top: 38px; border-top: 1px solid var(--line); padding-top: 20px; }
+.contact-directory address { margin: 0; font-style: normal; }
+.contact-directory ul { display: flex; flex-wrap: wrap; gap: 5px 18px; }
+@media (max-width: 800px) {
+  .profile-register { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  .profile-register section:last-child { max-width: 350px; grid-column: 1 / -1; }
+  .profile-story h3 { font-size: 26px; }
+  .cv-layout { grid-template-columns: minmax(140px,20%) minmax(0,1fr); gap: 24px; }
 }
 @media (max-width: 1080px) {
   :root { --gutter: 28px; }
-  .resume .row { --bs-gutter-x: 1.5rem; }
 }
 @media (max-width: 600px) {
   :root { --gutter: 18px; }
@@ -185,22 +180,40 @@ body > section > .container + .container { margin-top: 36px; }
   body > section > .container:first-child { padding-top: 20px; }
   .section-title { margin-bottom: 20px; }
   .section-title h2 { font-size: 28px; }
-  .about-me img { max-width: 220px; }
-  .resume-title:first-child { margin-top: 14px; }
-  .pub-category { display: block; }
-  .pub-category-title { margin-bottom: 8px; }
-  .pub-top { grid-template-columns: 34px minmax(0,1fr); gap: 6px; }
-  .pub-paper-title { font-size: 17px; }
+  .profile { grid-template-columns: minmax(0,1fr) 82px; gap: 12px 16px; align-items: start; margin-block: 24px 32px; }
+  .profile-story { display: contents; }
+  .profile-story .profile-affiliation { grid-column: 1; grid-row: 1; margin: 0; align-self: end; }
+  .profile-story h3 { grid-column: 1; grid-row: 2; font-size: 23px; }
+  .profile-photo { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .profile-story p:last-child { grid-column: 1 / -1; grid-row: 3; margin: 2px 0 0; font-size: 15px; }
+  .profile-register { grid-template-columns: 1fr; gap: 22px; }
+  .profile-register section:last-child { max-width: none; }
+  .profile-register h3 { margin-bottom: 8px; }
+  .cv-layout { display: block; margin-top: 22px; }
+  .cv-index { position: static; margin-bottom: 24px; }
+  .cv-index ul { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .cv-index a { text-decoration: underline; text-decoration-color: var(--line); }
+  .resume-item.dated { display: block; }
+  .entry-date { margin: 0 0 4px; }
+  .bibliography { margin-block: 24px 30px; }
+  .pub-item { display: flex; flex-direction: column; gap: 8px; }
+  .citation-ref { display: flex; align-items: center; gap: 12px; }
+  .pub-links a { margin: 0; }
+  .pub-paper-title { font-size: 19px; }
+  .research-projects li { grid-template-columns: 22px minmax(0,1fr); gap: 4px 8px; }
+  .research-projects p { grid-column: 2; }
+  .contact-sheet { margin-block: 28px; }
+  .contact-emails a { font-size: 20px; line-height: 1.8; }
+  .contact-directory { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
   .artwork-item { grid-template: "photo heading" auto "content content" auto / minmax(0,43%) minmax(0,1fr); gap: 10px 14px; }
   .artwork-summary { align-self: center; }
   .artwork-title { font-size: 18px; }
   .artwork-year > h3 { font-size: 22px; }
   .archive-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .contact .info-box { display: block; }
-  .info-box h3 { margin-bottom: 6px; }
 }
 @media print {
-  #header, .credits, .cv-download, .artwork-filters { display: none; }
+  #header, .credits, .cv-index, .cv-download, .artwork-filters { display: none; }
+  .cv-layout { display: block; }
   .portfolio-site { display: block; }
   body > section > .container { width: 100%; }
   .resume-item, .pub-item { break-inside: avoid; }

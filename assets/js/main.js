@@ -40,7 +40,9 @@
     const sections = select('body > section', true);
     const home = select('#home-index');
     const showPage = () => {
-      const page = sections.find(item => '#' + item.id === location.hash);
+      const target = document.getElementById(location.hash.slice(1));
+      const group = target && target.matches('#resume .cv-group-title') ? target : null;
+      const page = group ? group.closest('#resume') : sections.find(item => item === target);
       header.classList.toggle('header-top', Boolean(page));
       if (home) home.hidden = Boolean(page);
       sections.forEach(item => {
@@ -53,7 +55,12 @@
         if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
-      window.scrollTo(0, 0);
+      if (group) {
+        group.focus({ preventScroll: true });
+        group.scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+      }
     };
     window.addEventListener('hashchange', showPage);
     showPage();
@@ -94,10 +101,6 @@
     updateWorks();
     artFilters.hidden = false;
   }
-
-  select('.skills-content .progress-bar', true).forEach(bar => {
-    bar.style.width = bar.getAttribute('aria-valuenow') + '%';
-  });
 
   /**
    * Testimonials slider
