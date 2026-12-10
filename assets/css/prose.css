@@ -1,0 +1,22 @@
+/* Keep words intact; use only the spaces between them to justify prose. */
+html {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+:is(.bio-copy, .entry-body, .research-projects, .artwork-content) p,
+.entry-body li,
+.pub-item .venue,
+figcaption,
+.about-me .content > p:not(.fst-italic),
+.resume-item > p:not(.entry-date),
+.resume-item li,
+.services .icon-box p,
+.testimonial-item p,
+.portfolio-info p {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-word;
+  word-break: normal;
+  overflow-wrap: normal;
+}

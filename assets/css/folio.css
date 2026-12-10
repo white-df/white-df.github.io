@@ -15,6 +15,7 @@
   --accent: #156762;
   --type: "Noto Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --page: 1080px;
+  --section-inset: 32px;
   --gutter: clamp(26px, 4.5%, 78px);
 }
 body { margin: 0; color: var(--ink); background: var(--paper); font: 300 15px/1.65 var(--type); }
@@ -44,7 +45,7 @@ body:has(> :is(#about, #services, #artworks, #contact).section-show) { --page: 1
 body > section > :is(.container, .bio-page, .reading-page), .credits {
   width: min(calc(100% - 2 * var(--gutter)), var(--page)); max-width: none; padding: 0; margin-inline: auto;
 }
-body > section > .container:first-child { padding-top: 32px; }
+body > section > .container:first-child { padding-top: var(--section-inset); }
 body > section > .container + .container { margin-top: 36px; }
 .credits { padding-block: 24px 18px; color: var(--soft); font-size: 11px; margin-top: auto; }
 .credits a { color: inherit; }
@@ -61,17 +62,16 @@ body > section > .container + .container { margin-top: 36px; }
 .home-index h1 { margin: 0; font-size: 56px; line-height: 1.15; font-weight: 300; }
 .home-index p { max-width: 60ch; margin: 12px 0 0; font-size: 17px; color: var(--soft); text-wrap: balance; }
 
-.bio-page, .reading-page { margin-block: 58px 64px; }
+.bio-page, .reading-page { margin-block: var(--section-inset) 64px; }
 .bio-head { display: grid; grid-template-columns: min(36%, 224px) minmax(0,1fr); grid-template-rows: auto auto; align-content: center; gap: 16px 28px; }
 .bio-head img { display: block; width: 100%; height: auto; grid-row: span 2; align-self: center; }
 .bio-identity { align-self: end; }
 .bio-head h2 { font-size: 38px; font-weight: 350; line-height: 1.15; }
 .bio-head p { margin: 8px 0 0; line-height: 1.55; font-size: 15px; }
 .bio-head p span { display: block; }
-.bio-identity a { display: inline-block; margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
+.bio-identity a { display: inline-block; max-width: 100%; margin-top: 10px; font-size: 14px; }
 .bio-copy { margin: 28px 0; font-size: 15px; line-height: 1.7; }
 .bio-copy p { margin: 0 0 12px; }
-.bio-copy p, .project-body p { max-inline-size: 85ch; }
 .bio-notes {
   display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 30px 48px;
   padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 390;
@@ -93,7 +93,7 @@ body > section > .container + .container { margin-top: 36px; }
 .detail-list { align-self: start; border-top: 1px solid var(--line); padding-top: 7px; font-size: 14px; }
 .detail-list dt, .contact-book dt { font-weight: 450; }
 .detail-list > div { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 3px 10px; padding: 3px 0; }
-.detail-list dd { margin: 0; overflow-wrap: anywhere; }
+.detail-list dd { margin: 0; }
 @media (min-width: 1024px) {
   .bio-page {
     --bio-columns: minmax(0, 1.18fr) minmax(0, 1fr);
@@ -157,9 +157,20 @@ body > section > .container + .container { margin-top: 36px; }
 .project-body { padding: 12px 0 6px; }
 .project-body h4 { font-size: 16px; }
 .project-body figure { margin: 16px 0 8px; }
-.project-body img { display: block; width: 100%; max-height: 350px; height: auto; object-fit: contain; object-position: left; }
+.project-body img { display: block; width: 100%; height: auto; }
 .project-body figcaption { margin-top: 7px; color: var(--soft); font-size: 13px; }
 .project-report { font-size: 14px; }
+@media (min-width: 800px) {
+  .project-body {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 28px;
+    grid-template-areas: "heading figure" "abstract figure" "report figure";
+    grid-template-rows: auto auto 1fr; align-items: start;
+  }
+  .project-body h4 { grid-area: heading; }
+  .project-body p { grid-area: abstract; margin: 0; }
+  .project-body figure { grid-area: figure; margin: 0; }
+  .project-report { grid-area: report; align-self: end; justify-self: start; }
+}
 
 /* Exhibition catalogue; media remains at the original aspect ratio inside the archive. */
 .artworks-intro { color: var(--soft); margin: 0 0 12px; }
@@ -177,7 +188,7 @@ body > section > .container + .container { margin-top: 36px; }
 .artwork-cover { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
 .artwork-summary { grid-area: heading; min-width: 0; }
 .artwork-heading { display: flex; flex-direction: column; gap: 2px; }
-.artwork-title { font-size: 23px; font-weight: 500; line-height: 1.3; overflow-wrap: break-word; }
+.artwork-title { font-size: 23px; font-weight: 500; line-height: 1.3; }
 .artwork-date, .artwork-venue, .artwork-meta, .artwork-role { font-size: 13px; }
 .artwork-date, .artwork-venue, .artwork-meta { color: var(--soft); }
 .artwork-role { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 1px solid #c5b2e3; border-radius: 12px; background: #f1eaf9; color: #55416e; font-weight: 600; line-height: 1.5; }
@@ -200,7 +211,6 @@ body > section > .container + .container { margin-top: 36px; }
 .contact-book > div { display: grid; grid-template-columns: 142px minmax(0,1fr); align-items: baseline; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
 .contact-book dt { font-size: 15px; }
 .contact-book dd, .contact-book address { margin: 0; font-style: normal; }
-.contact-book a { overflow-wrap: anywhere; }
 .contact-profiles { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 6px; list-style: none; }
 .contact-profiles a { color: var(--ink); font-size: 17px; text-decoration: none; }
 .contact-profiles a:hover, .contact-profiles a:focus-visible { color: var(--accent); }
@@ -212,16 +222,15 @@ body > section > .container + .container { margin-top: 36px; }
   :root { --gutter: 28px; }
 }
 @media (max-width: 600px) {
-  :root { --gutter: 18px; }
+  :root { --gutter: 18px; --section-inset: 20px; }
   #header { padding-block: 10px 8px; }
   #navbar ul { gap: 0 12px; }
   #navbar .nav-link { font-size: 13px; }
   .home-index h1 { font-size: 40px; }
   .home-index p { max-width: 31ch; font-size: 15px; }
-  body > section > .container:first-child { padding-top: 20px; }
   .section-title { margin-bottom: 20px; }
   .section-title h2 { font-size: 28px; }
-  .bio-page, .reading-page { margin-block: 32px; }
+  .bio-page, .reading-page { margin-bottom: 32px; }
   .bio-head { gap: 16px; }
   .bio-head h2 { font-size: 28px; }
   .bio-head p, .bio-identity a { font-size: 14px; }
