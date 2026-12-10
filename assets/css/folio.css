@@ -76,6 +76,9 @@ body > section > .container + .container { margin-top: 36px; }
 .bio-notes h3 { margin: 0 0 12px; font-size: 19px; font-weight: 500; line-height: 1.35; }
 .interest-list, .skill-list, .detail-list { margin: 0; padding: 0; list-style: none; }
 .interest-list li, .skill-list > div { padding: 5px 0; line-height: 1.5; }
+.folio-glyph { display: inline-block; margin-inline-end: .45em; line-height: 1; }
+.interest-list li { display: flex; align-items: baseline; }
+.interest-list .folio-glyph { color: var(--accent); flex: none; }
 .skill-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
 .skill-list dt, .detail-list dt, .contact-book dt { font-weight: 450; }
 .skill-list dd { margin: 0; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -162,7 +165,7 @@ body > section > .container + .container { margin-top: 36px; }
 .contact-book dd, .contact-book address { margin: 0; font-style: normal; }
 .contact-book a { overflow-wrap: anywhere; }
 .contact-profiles { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
-.contact-profiles a { display: inline-block; padding: 4px 0; }
+.contact-profiles a { display: inline-block; padding: 4px 0; white-space: nowrap; }
 @media (max-width: 800px) {
   .cv-layout { grid-template-columns: minmax(140px,20%) minmax(0,1fr); gap: 24px; }
 }
