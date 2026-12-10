@@ -34,6 +34,15 @@
     }
   }
 
+  const age = document.getElementById('bio-age');
+  if (age) {
+    const [year, month, day] = age.previousElementSibling.dateTime.split('-').map(Number);
+    const now = new Date();
+    const monthNow = now.getMonth() + 1;
+    const beforeBirthday = monthNow < month || (monthNow === month && now.getDate() < day);
+    age.textContent = ' (' + (now.getFullYear() - year - Number(beforeBirthday)) + ')';
+  }
+
   const navLinks = select('#navbar .nav-link', true);
   const header = select('#header');
   if (header && navLinks.length) {

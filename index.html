@@ -25,7 +25,7 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/folio.css?v=register-1" rel="stylesheet">
+  <link href="assets/css/folio.css?v=bio-1" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Personal - v4.10.0
@@ -57,55 +57,34 @@
   </main>
 
   <!-- ======= About Section ======= -->
-  <section id="about" class="about">
-    <div class="container">
-      <header class="section-title">
-        <h2>About</h2>
-      </header>
-      <div class="profile">
-        <div class="profile-story">
-          <p class="profile-affiliation">PhD candidate @ MAC Lab., KAIST</p>
-          <h3>MIR Researcher &amp; Graphic Designer &amp; Music Producer</h3>
-          <p>I am a PhD candidate in Culture Technology at Music and Audio Computing Lab, KAIST. I'm currently studying Sampling-based Music Making with ML/DL. Before KAIST, I completed my Bachelor's degree in Computer Engineering at DGIST. And recently, I successfully defended my MS thesis @ MAC Lab. I also have various experiences related to both graphic design and music production.</p>
+  <section id="about" class="about" aria-labelledby="bio-name">
+    <div class="bio-page">
+      <header class="bio-head">
+        <img src="assets/img/me.jpg" width="4284" height="5712" alt="Jongsoo Kim">
+        <div>
+          <h2 id="bio-name">Jongsoo Kim</h2>
+          <p><span>PhD candidate</span>Music and Audio Computing Lab, KAIST</p>
+          <a href="mailto:jongsoo.kim@kaist.ac.kr">jongsoo.kim@kaist.ac.kr</a>
         </div>
-        <img class="profile-photo" src="assets/img/me.jpg" alt="Portrait of Jongsoo Kim">
+      </header>
+      <div class="bio-copy">
+        <p>I study how musicians use samples to make music, and how machine learning can help identify those samples in recordings. My research is part of my PhD in Culture Technology at KAIST.</p>
+        <p>I studied computer engineering at DGIST before completing my master's at KAIST, where I worked on audio fingerprinting. Alongside my research, I produce music and work in graphic design.</p>
       </div>
-      <div class="profile-register">
-        <section>
-          <h3>Research interests</h3>
-          <ul class="profile-topics">
-            <li>Neural Music Sampling</li>
-            <li>Neural Audio Fingerprinting</li>
-            <li>Neural Audio Codec</li>
-            <li>Neural Audio Plugins</li>
-            <li>Music Information Retrieval</li>
-          </ul>
-        </section>
-        <section>
-          <h3>Skills</h3>
-          <dl class="profile-data">
-            <div><dt>Python</dt><dd>100%</dd></div>
-            <div><dt>C++</dt><dd>90%</dd></div>
-            <div><dt>C</dt><dd>90%</dd></div>
-            <div><dt>Pytorch</dt><dd>95%</dd></div>
-            <div><dt>Ableton Live</dt><dd>90%</dd></div>
-            <div><dt>Photoshop</dt><dd>90%</dd></div>
-          </dl>
-        </section>
-        <section>
-          <h3>Details</h3>
-          <dl class="profile-data">
-            <div><dt>Birthday</dt><dd>27 June 1997</dd></div>
-            <div><dt>Age</dt><dd>28</dd></div>
-            <div><dt>City</dt><dd>Daejeon, South Korea</dd></div>
-            <div><dt>Degree</dt><dd>Master</dd></div>
-            <div><dt>Email 1</dt><dd><a href="mailto:jongsoo.kim@kaist.ac.kr">jongsoo.kim@kaist.ac.kr</a></dd></div>
-            <div><dt>Email 2</dt><dd><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></dd></div>
-          </dl>
-        </section>
-      </div>
+      <dl class="bio-notes">
+        <div>
+          <dt>Research interests</dt>
+          <dd><ul><li>Neural music sampling</li><li>Neural audio fingerprinting</li><li>Neural audio codecs</li><li>Neural audio plugins</li><li>Music information retrieval</li></ul></dd>
+        </div>
+        <div>
+          <dt>Skills</dt>
+          <dd><ul><li>Python <small>100%</small></li><li>C++ <small>90%</small></li><li>C <small>90%</small></li><li>PyTorch <small>95%</small></li><li>Ableton Live <small>90%</small></li><li>Photoshop <small>90%</small></li></ul></dd>
+        </div>
+        <div><dt>Based in</dt><dd>Daejeon, South Korea</dd></div>
+        <div><dt>Born</dt><dd><time datetime="1997-06-27">27 June 1997</time><span id="bio-age"></span></dd></div>
+        <div><dt>Personal email</dt><dd><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></dd></div>
+      </dl>
     </div>
-
   </section><!-- End About Section -->
 
   <!-- ======= Resume Section ======= -->
@@ -998,7 +977,7 @@
   <script src="assets/vendor/php-email-form/validate.js"></script>
 
   <!-- Template Main JS File -->
-  <script src="assets/js/main.js?v=register-1"></script>
+  <script src="assets/js/main.js?v=bio-1"></script>
 
 </body>
 
