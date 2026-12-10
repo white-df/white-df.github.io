@@ -34,108 +34,30 @@
     }
   }
 
-  /**
-   * Scrolls to an element with header offset
-   */
-  const scrollto = (el) => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
+  const navLinks = select('#navbar .nav-link', true);
+  const header = select('#header');
+  if (header && navLinks.length) {
+    const sections = select('body > section', true);
+    const home = select('#home-index');
+    const showPage = () => {
+      const page = sections.find(item => '#' + item.id === location.hash);
+      header.classList.toggle('header-top', Boolean(page));
+      if (home) home.hidden = Boolean(page);
+      sections.forEach(item => {
+        item.classList.toggle('section-show', item === page);
+        if (item !== page) item.querySelectorAll('video').forEach(video => video.pause());
+      });
+      navLinks.forEach(link => {
+        const active = link.hash === (page ? '#' + page.id : '#header');
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', showPage);
+    showPage();
   }
-
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
-
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on('click', '#navbar .nav-link', function(e) {
-    let section = select(this.hash)
-    if (section) {
-      e.preventDefault()
-
-      let navbar = select('#navbar')
-      let header = select('#header')
-      let sections = select('section', true)
-      let navlinks = select('#navbar .nav-link', true)
-
-      navlinks.forEach((item) => {
-        item.classList.remove('active')
-      })
-
-      this.classList.add('active')
-
-      if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-
-      if (this.hash == '#header') {
-        header.classList.remove('header-top')
-        sections.forEach((item) => {
-          item.classList.remove('section-show')
-        })
-        return;
-      }
-
-      if (!header.classList.contains('header-top')) {
-        header.classList.add('header-top')
-        setTimeout(function() {
-          sections.forEach((item) => {
-            item.classList.remove('section-show')
-          })
-          section.classList.add('section-show')
-
-        }, 350);
-      } else {
-        sections.forEach((item) => {
-          item.classList.remove('section-show')
-        })
-        section.classList.add('section-show')
-      }
-
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Activate/show sections on load with hash links
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      let initial_nav = select(window.location.hash)
-
-      if (initial_nav) {
-        let header = select('#header')
-        let navlinks = select('#navbar .nav-link', true)
-
-        header.classList.add('header-top')
-
-        navlinks.forEach((item) => {
-          if (item.getAttribute('href') == window.location.hash) {
-            item.classList.add('active')
-          } else {
-            item.classList.remove('active')
-          }
-        })
-
-        setTimeout(function() {
-          initial_nav.classList.add('section-show')
-        }, 350);
-
-        scrollto(window.location.hash)
-      }
-    }
-  });
 
   const artFilters = select('#artworks .artwork-filters');
   if (artFilters) {
@@ -173,27 +95,14 @@
     artFilters.hidden = false;
   }
 
-  /**
-   * Skills animation
-   */
-  let skilsContent = select('.skills-content');
-  if (skilsContent) {
-    new Waypoint({
-      element: skilsContent,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = select('.progress .progress-bar', true);
-        progress.forEach((el) => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%'
-        });
-      }
-    })
-  }
+  select('.skills-content .progress-bar', true).forEach(bar => {
+    bar.style.width = bar.getAttribute('aria-valuenow') + '%';
+  });
 
   /**
    * Testimonials slider
    */
-  new Swiper('.testimonials-slider', {
+  if (select('.testimonials-slider') && typeof Swiper !== 'undefined') new Swiper('.testimonials-slider', {
     speed: 600,
     loop: true,
     autoplay: {
@@ -224,7 +133,7 @@
    */
   window.addEventListener('load', () => {
     let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
+    if (portfolioContainer && typeof Isotope !== 'undefined') {
       let portfolioIsotope = new Isotope(portfolioContainer, {
         itemSelector: '.portfolio-item',
         layoutMode: 'fitRows'
@@ -250,14 +159,14 @@
   /**
    * Initiate portfolio lightbox 
    */
-  const portfolioLightbox = GLightbox({
+  if (select('.portfolio-lightbox') && typeof GLightbox !== 'undefined') GLightbox({
     selector: '.portfolio-lightbox'
   });
 
   /**
    * Initiate portfolio details lightbox 
    */
-  const portfolioDetailsLightbox = GLightbox({
+  if (select('.portfolio-details-lightbox') && typeof GLightbox !== 'undefined') GLightbox({
     selector: '.portfolio-details-lightbox',
     width: '90%',
     height: '90vh'
@@ -266,7 +175,7 @@
   /**
    * Portfolio details slider
    */
-  new Swiper('.portfolio-details-slider', {
+  if (select('.portfolio-details-slider') && typeof Swiper !== 'undefined') new Swiper('.portfolio-details-slider', {
     speed: 400,
     loop: true,
     autoplay: {
@@ -283,6 +192,6 @@
   /**
    * Initiate Pure Counter 
    */
-  new PureCounter();
+  if (select('.purecounter') && typeof PureCounter !== 'undefined') new PureCounter();
 
 })()

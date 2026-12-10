@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>white</title>
+  <title>Jongsoo Kim | Research &amp; Art</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
@@ -14,7 +14,7 @@
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/noto-sans/latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -25,7 +25,8 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/style.css?v=art-features" rel="stylesheet">
+  <link href="assets/css/style.css?v=mono-1" rel="stylesheet">
+  <link href="assets/css/monochrome.css?v=1" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Personal - v4.10.0
@@ -35,18 +36,17 @@
   ======================================================== -->
 </head>
 
-<body>
+<body class="portfolio-site">
 
   <!-- ======= Header ======= -->
   <header id="header">
     <div class="container">
 
-      <h1><a href="index.html">Jongsoo Kim &#x1F44B;</a></h1>
+      <a class="site-name" href="#header">Jongsoo Kim</a>
       <!-- Uncomment below if you prefer to use an image logo -->
       <!-- <a href="index.html" class="mr-auto"><img src="assets/img/logo.png" alt="" class="img-fluid"></a> -->
-      <h2>I'm an <span>MIR Researcher</span> from South Korea</h2>
 
-      <nav id="navbar" class="navbar">
+      <nav id="navbar" class="navbar" aria-label="Primary">
         <ul>
           <li><a class="nav-link active" href="#header">Home</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
@@ -56,19 +56,39 @@
           <!-- <li><a class="nav-link" href="#portfolio">Portfolio</a></li> -->
           <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
-
-      <div class="social-links">
-        <a href="https://www.facebook.com/white.with.mac/" class="facebook" target="_blank"><i class="bi bi-facebook"></i></a>
-        <a href="https://www.instagram.com/white.jongsookim/" class="instagram" target="_blank"><i class="bi bi-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" class="linkedin" target="_blank"><i class="bi bi-linkedin"></i></a>
-        <a href="https://github.com/white-df" class="github" target="_blank"><i class="bi bi-github"></i></a>
-        <a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" class="youtube" target="_blank"><i class="bi bi-youtube"></i></a>
-      </div>
 
     </div>
   </header><!-- End Header -->
+
+  <main id="home-index" class="container home-index">
+    <div class="home-profile">
+      <p class="profile-field">Music Information Retrieval</p>
+      <h1>Jongsoo Kim</h1>
+      <p class="home-bio">PhD candidate at the Music and Audio Computing Lab, KAIST. I study sampling-based music making and audio fingerprinting.</p>
+      <p class="home-location">Daejeon, South Korea</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/white.with.mac/" class="facebook" aria-label="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/white.jongsookim/" class="instagram" aria-label="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" class="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/white-df" class="github" aria-label="GitHub" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+        <a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" class="youtube" aria-label="YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+      </div>
+    </div>
+    <div class="home-selection">
+      <h2>Selected work</h2>
+      <a class="selection-row" href="#services">
+        <span class="selection-category">Research</span>
+        <span><strong>StemPrint</strong><small>Stem-aware audio fingerprinting for automatic sample identification</small></span>
+        <span class="selection-year">2026</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+      <a class="selection-row" href="#artworks">
+        <span class="selection-category">Art</span>
+        <span><strong>Fragments of Memory</strong><small>Participatory sound installation at ARTS KOREA LAB</small></span>
+        <span class="selection-year">2026</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </main>
 
   <!-- ======= About Section ======= -->
   <section id="about" class="about">
@@ -78,12 +98,11 @@
 
       <div class="section-title">
         <h2>About</h2>
-        <p>Learn more about me</p>
       </div>
 
       <div class="row">
         <div class="col-lg-4" data-aos="fade-right">
-          <img src="assets/img/me.jpg" class="img-fluid" alt="">
+          <img src="assets/img/me.jpg" class="img-fluid" alt="Portrait of Jongsoo Kim">
         </div>
         <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
           <h3>MIR Researcher &amp; Graphic Designer &amp; Music Producer</h3>
@@ -161,7 +180,6 @@
 
       <div class="section-title">
         <h2>Skills</h2>
-        <p>SKills I have</p>
       </div>
 
       <div class="row skills-content">
@@ -224,8 +242,7 @@
     <div class="interests container">
 
       <div class="section-title">
-        <h2>Interests</h2>
-        <p>Research topic</p>
+        <h2>Research interests</h2>
       </div>
 
       <div class="row">
@@ -398,14 +415,13 @@
     <div class="container">
 
       <div class="section-title">
-        <h2>Curriculum Vitae</h2>
-        <p>Check My CV</p>
-        <h5>Download >> <a href="CV_JongsooKim.pdf" download target="_blank"><i class="bi bi-file-earmark-pdf-fill"></i></a></h5>
+        <h2>Curriculum vitae</h2>
+        <a class="cv-download" href="CV_JongsooKim.pdf" download><i class="bi bi-download" aria-hidden="true"></i> Download CV (PDF)</a>
       </div>
 
       <div class="row">
         <div class="col-lg-6">
-          <h3 class="resume-title">Sumary</h3>
+          <h3 class="resume-title">Summary</h3>
           <div class="resume-item pb-0">
             <h4>Jongsoo Kim</h4>
             <p><em>MIR researcher, developer, graphic designer, music producer</em></p>
@@ -775,7 +791,6 @@
 
       <div class="section-title">
         <h2>Research</h2>
-        <p>My Research</p>
       </div>
 
       <!-- ======= Publications / Paper List ======= -->
@@ -863,7 +878,7 @@
       <div class="row">
         
         <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-          <div class="icon-box" style=" cursor: pointer;">
+          <div class="icon-box">
             <div class="icon"><i class="bx bxl-dribbble"></i></div>
             <!-- <h4><a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details">Audio Fingerprinting</a></h4> -->
             <h4>Broadcast Monitoring (MS Thesis)</h4>
@@ -872,19 +887,19 @@
         </div>
         
         <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
-          <div class="icon-box" onclick="window.open('GCT634_Final_Project.pdf');" style=" cursor: pointer;">
+          <div class="icon-box">
             <div class="icon"><i class="bx bxl-dribbble"></i></div>
             <!-- <h4><a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details">Audio Fingerprinting</a></h4> -->
-            <h4>Audio Fingerprinting</h4>
+            <h4><a href="GCT634_Final_Project.pdf" target="_blank" rel="noopener">Audio Fingerprinting</a></h4>
             <p>Neural Audio Fingerprinting with Contrastive Learning</p>
           </div>
         </div>
 
         <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
-          <div class="icon-box" onclick="window.open('GCT535_Final_Project.pdf');" style=" cursor: pointer;">
+          <div class="icon-box">
             <div class="icon"><i class="bx bx-file"></i></div>
             <!-- <h4><a href="portfolio-details.html" data-gallery="portfolioDetailsGallery" data-glightbox="type: external" class="portfolio-details-lightbox" title="Portfolio Details">Applying Audio Effects to Image</a></h4> -->
-            <h4>Applying Audio Effects to Image</h4>
+            <h4><a href="GCT535_Final_Project.pdf" target="_blank" rel="noopener">Applying Audio Effects to Image</a></h4>
             <p>We Applied the Audio Effects(Filter, Reverb, Delay, Compressor) to Image Domain</p>
           </div>
         </div>
@@ -931,8 +946,7 @@
     <div class="container">
 
       <div class="section-title">
-        <h2>Artworks</h2>
-        <p>Art &amp; Exhibitions</p>
+        <h2>Art &amp; exhibitions</h2>
       </div>
 
       <div class="artworks-wrap mt-4">
@@ -1280,7 +1294,6 @@
 
       <div class="section-title">
         <h2>Contact</h2>
-        <p>Contact Me</p>
       </div>
 
       <div class="row mt-2">
@@ -1299,11 +1312,11 @@
             <i class="bx bx-share-alt"></i>
             <h3>Social Profiles</h3>
             <div class="social-links">
-              <a href="https://www.facebook.com/white.with.mac/" class="facebook" target="_blank"><i class="bi bi-facebook"></i></a>
-              <a href="https://www.instagram.com/white.jongsookim/" class="instagram" target="_blank"><i class="bi bi-instagram"></i></a>
-              <a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" class="linkedin" target="_blank"><i class="bi bi-linkedin"></i></a>
-              <a href="https://github.com/white-df" class="github" target="_blank"><i class="bi bi-github"></i></a>
-              <a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" class="youtube" target="_blank"><i class="bi bi-youtube"></i></a>
+              <a href="https://www.facebook.com/white.with.mac/" class="facebook" aria-label="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+              <a href="https://www.instagram.com/white.jongsookim/" class="instagram" aria-label="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+              <a href="https://www.linkedin.com/in/jongsoo-kim-014b07136/" class="linkedin" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+              <a href="https://github.com/white-df" class="github" aria-label="GitHub" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+              <a href="https://www.youtube.com/channel/UCF_0uNnpNXrkUv7cIg1K49A" class="youtube" aria-label="YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
             </div>
           </div>
         </div>
@@ -1312,8 +1325,8 @@
           <div class="info-box">
             <i class="bx bx-envelope"></i>
             <h3>Email Me</h3>
-            <p>jongsoo.kim@kaist.ac.kr</p>
-            <p>jongsoo.kim.1997@gmail.com</p>
+            <p><a href="mailto:jongsoo.kim@kaist.ac.kr">jongsoo.kim@kaist.ac.kr</a></p>
+            <p><a href="mailto:jongsoo.kim.1997@gmail.com">jongsoo.kim.1997@gmail.com</a></p>
           </div>
         </div>
       </div>
@@ -1321,14 +1334,13 @@
     </div>
   </section><!-- End Contact Section -->
 
-  <div class="credits">
+  <footer class="credits">
     <!-- All the links in the footer should remain intact. -->
     <!-- You can delete the links only if you purchased the pro version. -->
     <!-- Licensing information: https://bootstrapmade.com/license/ -->
     <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/personal-free-resume-bootstrap-template/ -->
     Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-    <p>This webpage is optimized for desktop</p>
-  </div>
+  </footer>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -1340,7 +1352,7 @@
   <script src="assets/vendor/php-email-form/validate.js"></script>
 
   <!-- Template Main JS File -->
-  <script src="assets/js/main.js?v=art-index"></script>
+  <script src="assets/js/main.js?v=mono-1"></script>
 
 </body>
 
