@@ -57,7 +57,7 @@ body > section > .container + .container { margin-top: 36px; }
   padding: 24px var(--gutter) clamp(50px, 11vh, 112px);
 }
 .home-index h1 { margin: 0; font-size: 56px; line-height: 1.15; font-weight: 300; }
-.home-index p { max-width: 48ch; margin: 12px 0 0; font-size: 17px; color: var(--soft); }
+.home-index p { max-width: 60ch; margin: 12px 0 0; font-size: 17px; color: var(--soft); text-wrap: balance; }
 
 /* Biography and qualifications. */
 .about-me img { width: 100%; max-width: 280px; height: auto; display: block; }
