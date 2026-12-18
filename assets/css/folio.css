@@ -124,9 +124,15 @@ body > section > .container + .container { margin-top: 36px; }
 .resume-item + .resume-item { border-top: 1px solid var(--line); }
 .resume-item.dated { display: grid; grid-template-columns: minmax(118px,22%) minmax(0,1fr); gap: 18px; }
 .entry-date { margin: 2px 0 0; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
-.entry-logos { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
-.entry-logos img { object-fit: contain; min-width: 0; }
-.entry-logos img[src$="ita-mobile.png"], .entry-logos img[src$="idec.svg"] { filter: brightness(0); opacity: .78; }
+.entry-logos { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 10px; }
+.entry-logos img { display: block; object-fit: contain; filter: brightness(0); opacity: .74; }
+/* Balance fine lines and dense lettering without flattening the two-tone emblems. */
+.entry-logos img[src$="/ismir.svg"] { opacity: .9; }
+.entry-logos img:is([src$="/kaist.svg"], [src$="/idec.svg"]) { opacity: .65; }
+.entry-logos img:is([src$="/lg.svg"], [src*="/mnd.svg"], [src$="/nts.svg"]) {
+  filter: grayscale(1) contrast(1.5);
+  opacity: .94;
+}
 .entry-body h4 { font-size: 17px; font-weight: 500; line-height: 1.4; }
 .entry-body p, .entry-body ul { margin: 5px 0 0; }
 .entry-body ul { padding-left: 18px; }
@@ -245,7 +251,7 @@ body > section > .container + .container { margin-top: 36px; }
   .cv-index a { text-decoration: underline; text-decoration-color: var(--line); }
   .resume-item.dated { display: block; }
   .entry-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-  .entry-logos { flex: none; max-width: 37%; margin: 0; gap: 6px; }
+  .entry-logos { flex: none; align-items: flex-end; max-width: 42%; margin: 0; }
   .entry-meta .entry-date { margin: 0; }
   .entry-date { margin: 0 0 4px; }
   .reading-page h2 { font-size: 28px; margin-bottom: 20px; }
