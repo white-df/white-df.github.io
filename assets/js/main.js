@@ -175,6 +175,10 @@
     selector: '.portfolio-lightbox'
   });
 
+  if (select('.research-figure') && typeof GLightbox !== 'undefined') GLightbox({
+    selector: '.research-figure'
+  });
+
   /**
    * Initiate portfolio details lightbox 
    */

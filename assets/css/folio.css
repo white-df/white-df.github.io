@@ -139,9 +139,14 @@ body > section > .container + .container { margin-top: 36px; }
 .entry-body em { color: var(--soft); font-style: normal; }
 
 .reading-page h2 { margin: 0 0 26px; font-size: 32px; line-height: 1.2; font-weight: 350; }
-.paper-group { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 24px; padding: 20px 0 24px; border-top: 1px solid var(--line); }
+.paper-group { display: grid; grid-template-columns: 100px minmax(0,1fr) 29%; gap: 24px; padding: 20px 0 24px; border-top: 1px solid var(--line); }
 .paper-group h3 { font-size: 15px; line-height: 1.65; font-weight: 500; }
 .paper-group h3 span { display: block; font-weight: 400; color: var(--soft); }
+.research-figure { display: block; align-self: center; cursor: zoom-in; }
+.research-figure img { display: block; width: 100%; height: auto; }
+.project-body .research-figure { max-width: 320px; margin-inline: auto; }
+.gslide-image img[src*="/research/"] { background: #fff; }
+.glightbox-container:has(.gslide-image img[src*="/research/"]) :is(.gprev, .gnext).disabled { display: none; }
 .pub-item h4 { margin: 0 0 9px; font-size: 21px; font-weight: 450; line-height: 1.4; }
 .pub-status { color: var(--soft); font: 400 13px/1.4 var(--type); white-space: nowrap; }
 .pub-item p { margin: 3px 0; font-size: 16px; font-weight: 380; line-height: 1.6; }
@@ -222,6 +227,11 @@ body > section > .container + .container { margin-top: 36px; }
 .contact-profiles a { color: var(--ink); font-size: 17px; text-decoration: none; }
 .contact-profiles a:hover, .contact-profiles a:focus-visible { color: var(--accent); }
 .contact-profiles .folio-glyph { margin: 0; }
+@media (max-width: 900px) {
+  .paper-group { grid-template-columns: minmax(0, 1fr) 34%; gap: 8px 22px; }
+  .paper-group h3 span { display: inline; margin-left: 8px; }
+  .paper-group .research-figure { grid-area: 1 / 2 / 3 / 3; }
+}
 @media (max-width: 800px) {
   .cv-layout { grid-template-columns: minmax(140px,20%) minmax(0,1fr); gap: 24px; }
 }
@@ -256,7 +266,7 @@ body > section > .container + .container { margin-top: 36px; }
   .entry-date { margin: 0 0 4px; }
   .reading-page h2 { font-size: 28px; margin-bottom: 20px; }
   .paper-group { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
-  .paper-group h3 span { display: inline; margin-left: 8px; }
+  .paper-group .research-figure { grid-area: auto; width: min(100%, 360px); margin: 10px auto 0; }
   .pub-item h4 { font-size: 19px; }
   .contact-book > div { grid-template-columns: 1fr; }
   .contact-profiles { gap: 2px 5px; }
